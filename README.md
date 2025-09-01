@@ -51,32 +51,36 @@ VALUES (1, 'Anita', 'Singh', 'Mathematics', 'anita.singh@sps.com', '9876501234',
 
 4) Sample Queries:-
 
-1. List all students in a given city
+1. List all students in a given city:-
+   
 SELECT s.first_name, s.last_name, sc.name AS school, c.name AS city
 FROM students s
 JOIN schools sc ON s.school_id = sc.school_id
 JOIN cities c ON sc.city_id = c.city_id
 WHERE c.name = 'Mumbai';
 
-2. Show pending fee payments
+2. Show pending fee payments:-
+   
 SELECT st.first_name, st.last_name, f.amount, f.due_date, f.status
 FROM fees f
 JOIN students st ON f.student_id = st.student_id
 WHERE f.status = 'Pending';
 
-3. Find all classes handled by a teacher
+3. Find all classes handled by a teacher:-
+   
 SELECT t.first_name, t.last_name, c.name AS class, c.section
 FROM teachers t
 JOIN classes c ON t.teacher_id = c.teacher_id
 WHERE t.first_name = 'Anita';
 
-4. Attendance report of a student
+4. Attendance report of a student:-
+   
 SELECT s.first_name, s.last_name, a.date, a.status
 FROM attendance a
 JOIN students s ON a.student_id = s.student_id
 WHERE s.admission_no = 'ADM1001';
 
-5. Exam results of a student
+5. Exam results of a student:-
 SELECT s.first_name, s.last_name, sub.name AS subject, r.marks_obtained, r.grade
 FROM results r
 JOIN students s ON r.student_id = s.student_id
